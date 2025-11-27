@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Weather Forecast — Refined</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="menu">☰</button>
+    <nav class="navlinks" aria-hidden="true">
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+      <a href="#">Log in</a>
+    </nav>
+    <div class="logo">Weather</div>
+  </header>
+
+  <main class="hero">
+    <div class="left">
+      <h1>WEATHER<br>FORECAST</h1>
+      <p class="lead">A modern landing-style weather hero. Choose a district to see the interactive preview — scorching sun, falling rain, and realistic clouds with depth and soft shading.</p>
+
+      <div class="controls">
+        <select id="city" aria-label="Select district">
+          <option value="">-- Select District --</option>
+        </select>
+        <button id="showBtn">Show</button>
+      </div>
+      <p id="message" class="message" aria-live="polite"></p>
+      <button class="cta">READ MORE</button>
+    </div>
+
+    <div class="right">
+      <div class="scene" id="scene">
+        <!-- layered decorative blob left -->
+        <svg class="blob blob-left" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#ffd6e0"/><stop offset="1" stop-color="#b7bdfc"/></linearGradient></defs>
+          <path fill="url(#g1)" opacity="0.9" d="M120 20 C200 10 300 -10 380 30 C460 70 520 150 480 220 C440 290 340 320 260 300 C180 280 80 220 60 150 C40 80 60 40 120 20Z"/>
+        </svg>
+
+        <!-- realistic cloud SVG -->
+        <svg class="cloud-svg" viewBox="0 0 400 200" aria-hidden="true">
+          <defs>
+            <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="8" result="b" />
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <linearGradient id="cloudGrad" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+              <stop offset="100%" stop-color="#eef2f7" stop-opacity="0.95"/>
+            </linearGradient>
+            <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+              <feDropShadow dx="0" dy="10" stdDeviation="18" flood-color="#000" flood-opacity="0.18"/>
+            </filter>
+          </defs>
+
+          <g filter="url(#soft)" transform="translate(20,20)">
+            <ellipse cx="120" cy="80" rx="110" ry="50" fill="url(#cloudGrad)" />
+            <ellipse cx="200" cy="60" rx="70" ry="45" fill="url(#cloudGrad)" />
+            <ellipse cx="70" cy="60" rx="60" ry="40" fill="url(#cloudGrad)" />
+            <ellipse cx="260" cy="90" rx="50" ry="30" fill="url(#cloudGrad)" />
+          </g>
+
+          <g transform="translate(20,10)" opacity="0.95">
+            <ellipse cx="110" cy="66" rx="44" ry="18" fill="#ffffff" opacity="0.6" />
+            <ellipse cx="188" cy="50" rx="28" ry="12" fill="#ffffff" opacity="0.55" />
+          </g>
+
+          <g filter="url(#shadow)">
+            <ellipse cx="160" cy="120" rx="120" ry="28" fill="#cfd8e3" opacity="0.35"/>
+          </g>
+        </svg>
+
+        <!-- Sun -->
+        <div class="sun" id="sun" aria-hidden="true">
+          <svg viewBox="0 0 100 100" class="sun-svg" role="img" aria-label="sun">
+            <circle cx="50" cy="50" r="18" fill="#FFD54A"></circle>
+            <g class="rays" stroke="#FFD54A" stroke-width="3" stroke-linecap="round">
+              <line x1="50" y1="4" x2="50" y2="18"></line>
+              <line x1="50" y1="82" x2="50" y2="96"></line>
+              <line x1="4" y1="50" x2="18" y2="50"></line>
+              <line x1="82" y1="50" x2="96" y2="50"></line>
+            </g>
+          </svg>
+        </div>
+
+        <!-- rain -->
+        <div class="rain" id="rain" aria-hidden="true"></div>
+
+        <!-- info card -->
+        <div class="info-card" id="card">
+          <h2 id="cityName">No city selected</h2>
+          <p id="temp">-- °C</p>
+          <p id="condition">--</p>
+          <p id="updatedAt">Last updated: --</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">Refined landing interface — realistic cloud and layered art.</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
